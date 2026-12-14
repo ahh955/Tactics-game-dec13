@@ -1,8 +1,8 @@
 # Rimba Raksasa — Beastbound Tactics
 
-![make.fun](https://img.shields.io/badge/make.fun-bounty-7c3aed)
-![genre](https://img.shields.io/badge/genre-turn--based%20tactics-059669)
-![platform](https://img.shields.io/badge/platform-browser%20HTML5-f59e0b)
+[![make.fun bounty](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/ahh955/Tactics-game-dec13/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/ahh955/Tactics-game-dec13/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
 
 A turn-based tactics game of giant jungle beasts, built for the
 make.fun bounty https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600
