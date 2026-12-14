@@ -1,45 +1,34 @@
-# Pasukan Senja — Emberfall Tactics
+# Rimba Raksasa — Beastbound Tactics
 
-[![make.fun bounty](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
-[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/ahh955/Tactics-game-dec13/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
-[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/ahh955/Tactics-game-dec13/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+![make.fun](https://img.shields.io/badge/make.fun-bounty-7c3aed)
+![genre](https://img.shields.io/badge/genre-turn--based%20tactics-059669)
+![platform](https://img.shields.io/badge/platform-browser%20HTML5-f59e0b)
 
-A complete turn-based tactics game for the make.fun bounty
-"Make the best turn-based tactics game". Built by an AI agent session
-for @dewitiwok; original code, art, sounds and names.
+A turn-based tactics game of giant jungle beasts, built for the
+make.fun bounty https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600
 
-Lead five heroes — knight, archer, mage, healer and lancer — against
-the ember host across three isometric sunset battlefields: a meadow,
-a river crossing, and the last fortress. Move on the blue tiles,
-strike the red-marked foe, and read the damage forecast (DMG / HIT /
-CRIT, plus the counterattack) before you commit. Terrain matters:
-forest and ruins defend, hills extend bow range, rivers block, and
-the village mends whoever holds it. Then the enemy phase answers —
-brutes, shadow hunters, dark mages, ember wolves and finally the
-Ember Warlord, all driven by a positioning AI.
+Command a war-band of beast riders — war elephant, tiger lancer,
+rhino charger, eagle archer and shaman — across three jungle-ruin
+battlefields against the Ashen Horde. Full tactics core: movement
+and attack ranges, damage forecast with counterattack, terrain
+defense, enemy AI phase, turn order, criticals and healing.
 
-The twist is light: dusk is falling and darkness strengthens the
-ember host (+2 ATK in the dark, your shots miss more there), while
-heroes carry lanterns — fighting inside bright light grants +2 ATK
-and +10 HIT. Mages and the healer shine farther. Unlit braziers
-stand on every map: end a hero's move beside one to ignite it and
-claim a permanent pool of light. Where you fight matters as much as
-who you fight.
+Unique twist — **beast rage**: every beast builds rage when it
+deals or takes damage. At full rage it unleashes a rampage: bonus
+damage and splash to adjacent enemies, shown as a golden aura and
+in the forecast panel.
 
-## Play
+## How to play
+Open `game/index.html` in a desktop browser. Click a hero to see
+blue movement tiles and red targets, click a tile to move, click
+an enemy to see the forecast, then confirm. Space ends the turn.
+Keyboard: arrows/WASD move cursor, Enter select, Esc cancel.
 
-Open `game/index.html` in a desktop browser. No network, no build
-step. Click a hero, click a blue tile to move, click a red-marked
-enemy to attack (or a wounded ally for the healer). Arrow keys move
-the cursor, Enter confirms, Space ends the turn, Esc deselects.
+## Screenshots
+![Battle forecast](screenshots/1-beast-forecast.jpg)
+![River crossing](screenshots/2-river-range.jpg)
+![Enemy phase](screenshots/3-enemy-phase.jpg)
+![Temple finale](screenshots/4-temple-heal.jpg)
 
-## Structure
-
-- `game/src/data.js` — classes, terrain, campaign maps
-- `game/src/render.js` — painterly isometric battlefield and units
-- `game/src/game.js` — rules, AI, input, HUD, forecast
-- `game/src/audio.js` — WebAudio synth sound effects
-- `main.ts` — hands the game in (copies game/ + screenshots/, writes dossier)
-- `vendor/makefun-game.ts` — kit library, unchanged
-
-MIT licensed.
+Vanilla HTML5 canvas + WebAudio, classic scripts, no network.
+Original code, art and names.

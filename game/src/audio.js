@@ -1,47 +1,39 @@
-// WebAudio synth sfx — no audio files.
-'use strict';
-var Sfx = (function () {
-  var ctx = null;
-  function ac() {
-    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
-    return ctx;
-  }
-  function tone(freq, dur, type, vol, slideTo, delay) {
-    var c = ac(); if (!c) return;
-    var t = c.currentTime + (delay || 0);
-    var o = c.createOscillator(), g = c.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t + dur);
-    g.gain.setValueAtTime(vol || 0.12, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
-  }
-  function noise(dur, vol, freq, delay) {
-    var c = ac(); if (!c) return;
-    var t = c.currentTime + (delay || 0);
-    var len = Math.floor(c.sampleRate * dur);
-    var buf = c.createBuffer(1, len, c.sampleRate);
-    var d = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    var src = c.createBufferSource(); src.buffer = buf;
-    var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq || 900;
-    var g = c.createGain(); g.gain.value = vol || 0.15;
-    src.connect(f); f.connect(g); g.connect(c.destination); src.start(t);
-  }
-  return {
-    select: function () { tone(660, 0.07, 'triangle', 0.08); },
-    move: function () { noise(0.12, 0.05, 500); },
-    sword: function () { noise(0.16, 0.18, 2400); tone(180, 0.12, 'square', 0.05, 70); },
-    bow: function () { tone(900, 0.14, 'sawtooth', 0.05, 300); noise(0.1, 0.08, 1800); },
-    magic: function () { tone(520, 0.3, 'sine', 0.12, 1240); tone(780, 0.35, 'triangle', 0.08, 1560, 0.05); },
-    heal: function () { tone(523, 0.25, 'sine', 0.1); tone(659, 0.25, 'sine', 0.1, null, 0.1); tone(784, 0.4, 'sine', 0.1, null, 0.2); },
-    hurt: function () { tone(140, 0.15, 'square', 0.09, 80); },
-    crit: function () { noise(0.25, 0.22, 3000); tone(1046, 0.3, 'triangle', 0.14, 1568); },
-    miss: function () { noise(0.14, 0.07, 1200); },
-    die: function () { tone(220, 0.5, 'triangle', 0.12, 55); },
-    banner: function () { tone(392, 0.18, 'triangle', 0.12); tone(523, 0.28, 'triangle', 0.12, null, 0.12); },
-    win: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.35, 'triangle', 0.13, null, i * 0.14); }); },
-    lose: function () { [392, 330, 262, 196].forEach(function (f, i) { tone(f, 0.4, 'triangle', 0.12, null, i * 0.16); }); }
-  };
-})();
+// WebAudio synth SFX, no assets
+"use strict";
+let AC = null;
+function audioInit() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+  if (AC && AC.state === "suspended") AC.resume();
+}
+function tone(f, d, type, vol, slide) {
+  if (!AC) return;
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+  o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t + d);
+  g.gain.setValueAtTime(vol || 0.12, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+}
+function noiseBurst(d, vol, freq) {
+  if (!AC) return;
+  const n = AC.createBufferSource(), buf = AC.createBuffer(1, AC.sampleRate * d, AC.sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+  n.buffer = buf;
+  const f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq || 800;
+  const g = AC.createGain(); g.gain.value = vol || 0.15;
+  n.connect(f).connect(g).connect(AC.destination); n.start();
+}
+const SFX = {
+  select() { tone(660, 0.08, "triangle", 0.08); },
+  move() { noiseBurst(0.18, 0.06, 500); tone(180, 0.15, "sine", 0.05, 120); },
+  hit() { noiseBurst(0.2, 0.2, 900); tone(140, 0.2, "square", 0.08, 60); },
+  crit() { noiseBurst(0.3, 0.25, 1600); tone(880, 0.25, "sawtooth", 0.1, 220); },
+  miss() { noiseBurst(0.15, 0.08, 2400); },
+  heal() { tone(523, 0.2, "sine", 0.1); setTimeout(() => tone(784, 0.3, "sine", 0.1), 120); },
+  rage() { tone(98, 0.5, "sawtooth", 0.16, 392); noiseBurst(0.4, 0.18, 600); },
+  roar() { tone(82, 0.6, "sawtooth", 0.18, 55); tone(123, 0.5, "square", 0.08, 70); },
+  banner() { tone(392, 0.18, "triangle", 0.12); setTimeout(() => tone(587, 0.28, "triangle", 0.12), 140); },
+  win() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.35, "triangle", 0.12), i * 160)); },
+  lose() { [392, 330, 262, 196].forEach((f, i) => setTimeout(() => tone(f, 0.4, "triangle", 0.12), i * 200)); }
+};
